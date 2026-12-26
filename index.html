@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruang Pribadi &amp; Galeri</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+              950: '#1e1b4b',
+            },
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(15, 23, 42, 0.06)',
+            glass: '0 8px 32px 0 rgba(15, 23, 42, 0.12)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Transisi tema & scrollbar halus */
+    body {
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Sembunyikan scrollbar horizontal pada tab navigasi mobile namun tetap bisa di-scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Animasi lembut untuk modal & toast */
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .animate-modal {
+      animation: fadeInScale 0.18s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+
+  <!-- ==================== TOP HEADER / NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand / Logo -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-violet-600 flex items-center justify-center text-white shadow-md shadow-brand-500/20 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div class="truncate">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate">
+              WEB BERBAGI &amp; >_<
+            </h1>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">
+              BERBAGI LAH AGAR SEMUA BISA MERASAKANNYA😁😁
+            </p>
+          </div>
+        </div>
+
+        <!-- Navigasi Desktop -->
+        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
+          <button data-nav="beranda" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
+            <span>Beranda</span>
+          </button>
+          <button data-nav="jadwal" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
+            <span>Jadwal</span>
+          </button>
+          <button data-nav="upload" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
+            <span>Upload</span>
+          </button>
+          <button data-nav="informasi" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
+            <span>Informasi</span>
+          </button>
+          <button data-nav="lagu" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
+            <span>Lagu</span>
+          </button>
+          <button data-nav="download" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
+            <span>Download</span>
+          </button>
+        </nav>
+
+        <!-- Aksi Kanan: Kosongkan Semua & Toggle Tema -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="btn-reset-all"
+            type="button"
+            title="Kosongkan semua data"
+            class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-rose-600 dark:text-rose-400 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/50 border border-rose-200/70 dark:border-rose-800/60 transition-colors flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+            <span class="hidden sm:inline">Kosongkan Data</span>
+          </button>
+
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Ganti Mode Terang atau Gelap"
+            class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200/80 dark:border-slate-700 transition-all"
+          >
+            <!-- Ikon Matahari (tampil di dark mode untuk kembali ke terang) -->
+            <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <!-- Ikon Bulan (tampil di light mode untuk ke gelap) -->
+            <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigasi Tab Mobile & Tablet -->
+      <div class="flex lg:hidden items-center gap-1.5 py-2 overflow-x-auto no-scrollbar border-t border-slate-100 dark:border-slate-800/70">
+        <button data-nav="beranda" class="nav-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all">Beranda</button>
+        <button data-nav="jadwal" class="nav-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all">Jadwal</button>
+        <button data-nav="upload" class="nav-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all">Upload</button>
+        <button data-nav="informasi" class="nav-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all">Informasi</button>
+        <button data-nav="lagu" class="nav-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all">Lagu</button>
+        <button data-nav="download" class="nav-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all">Download</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== KONTEN UTAMA ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- ==================== 1. HALAMAN BERANDA ==================== -->
+    <section id="page-beranda" class="page-view space-y-8">
+      <!-- Banner Ringkasan & Aksi Cepat -->
+      <div class="rounded-3xl bg-gradient-to-br from-brand-600 via-indigo-600 to-violet-700 text-white p-6 sm:p-8 shadow-lg shadow-brand-600/15 relative overflow-hidden">
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 backdrop-blur-sm">
+              Beranda Utama
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Selamat Datang di Ruang Pribadi Anda
+            </h2>
+            <p class="text-sm sm:text-base text-indigo-100 leading-relaxed">
+              Semua data dimulai dari kosong. Upload foto dan video Anda, tulis pengumuman terbaru, atur jadwal, simpan informasi, serta kelola koleksi lagu favorit secara mandiri.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <button data-jump="upload" class="px-4 py-2.5 rounded-xl bg-white text-brand-700 hover:bg-indigo-50 font-semibold text-sm shadow transition-all">
+              + Upload Foto / Video
+            </button>
+            <button type="button" onclick="openAnnouncementModal()" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-semibold text-sm backdrop-blur-sm transition-all">
+              + Buat Pengumuman
+            </button>
+          </div>
+        </div>
+
+        <!-- Statistik Ringkas -->
+        <div id="home-stats" class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-6 pt-6 border-t border-white/15">
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3.5">
+            <div class="text-xs text-indigo-100">Foto &amp; Video</div>
+            <div id="stat-media" class="text-2xl font-bold mt-0.5">0</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3.5">
+            <div class="text-xs text-indigo-100">Pengumuman</div>
+            <div id="stat-announcements" class="text-2xl font-bold mt-0.5">0</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3.5">
+            <div class="text-xs text-indigo-100">Jadwal</div>
+            <div id="stat-schedules" class="text-2xl font-bold mt-0.5">0</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3.5">
+            <div class="text-xs text-indigo-100">Lagu</div>
+            <div id="stat-songs" class="text-2xl font-bold mt-0.5">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian Pengumuman Terbaru -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Pengumuman Terbaru</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Catatan penting atau kabar terbaru yang Anda tambahkan.</p>
+          </div>
+          <button
+            type="button"
+            onclick="openAnnouncementModal()"
+            class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition-colors flex items-center gap-1.5"
+          >
+            <span>+ Pengumuman</span>
+          </button>
+        </div>
+
+        <div id="home-announcements-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Bagian Galeri Foto & Video -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Galeri Foto &amp; Video</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Koleksi foto dan video yang telah Anda upload.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select
+              id="home-media-filter"
+              class="px-3.5 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500"
+            >
+              <option value="all">Semua Media</option>
+              <option value="image">Hanya Foto</option>
+              <option value="video">Hanya Video</option>
+            </select>
+            <button
+              data-jump="upload"
+              class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 transition-colors"
+            >
+              + Tambah Media
+            </button>
+          </div>
+        </div>
+
+        <div id="home-media-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. HALAMAN JADWAL ==================== -->
+    <section id="page-jadwal" class="page-view hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Jadwal Kegiatan (Semua)</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Kelola seluruh rencana atau kegiatan yang akan dan sudah dilakukan.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="openScheduleModal()"
+          class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition-colors flex items-center justify-center gap-2 shrink-0"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          <span>Tambah Jadwal</span>
+        </button>
+      </div>
+
+      <!-- Filter & Pencarian Jadwal -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-1.5 bg-white dark:bg-slate-900 p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 w-fit">
+          <button data-schedule-filter="all" class="sched-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">Semua</button>
+          <button data-schedule-filter="upcoming" class="sched-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">Akan Datang</button>
+          <button data-schedule-filter="done" class="sched-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">Selesai</button>
+        </div>
+
+        <input
+          id="schedule-search"
+          type="text"
+          placeholder="Cari judul, lokasi, atau catatan jadwal..."
+          class="px-4 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 sm:w-72"
+        />
+      </div>
+
+      <div id="schedules-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== 3. HALAMAN UPLOAD ==================== -->
+    <section id="page-upload" class="page-view hidden space-y-8">
+      <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft">
+        <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Halaman Upload &amp; Publikasi</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+          Upload foto atau video lengkap dengan judul dan deskripsi setelah judul, atau buat pengumuman dan informasi baru.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Form Upload Foto / Video (7 kolom) -->
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-600"></span>
+            Upload Foto / Video
+          </h3>
+
+          <form id="form-upload-media" class="space-y-4">
+            <!-- Area Dropzone -->
+            <div
+              id="media-dropzone"
+              class="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-400 rounded-2xl p-6 text-center cursor-pointer transition-colors bg-slate-50/70 dark:bg-slate-800/40"
+            >
+              <input id="media-file-input" type="file" accept="image/*,video/*" class="hidden" required />
+              <div id="media-preview-placeholder" class="space-y-2">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-brand-50 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                  </svg>
+                </div>
+                <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">
+                  Klik untuk memilih foto atau video, atau seret file ke sini
+                </p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">
+                  Mendukung JPG, PNG, WEBP, GIF, MP4, WEBM, MOV
+                </p>
+              </div>
+              <div id="media-preview-box" class="hidden space-y-2">
+                <div id="media-preview-content" class="max-h-60 flex items-center justify-center overflow-hidden rounded-xl"></div>
+                <p id="media-file-name" class="text-xs font-medium text-slate-600 dark:text-slate-300 truncate"></p>
+                <button type="button" id="btn-clear-media-file" class="text-xs text-rose-600 dark:text-rose-400 font-semibold hover:underline">
+                  Ganti File
+                </button>
+              </div>
+            </div>
+
+            <!-- Judul -->
+            <div>
+              <label for="media-title" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                Judul <span class="text-rose-500">*</span>
+              </label>
+              <input
+                id="media-title"
+                type="text"
+                required
+                placeholder="Masukkan judul foto atau video..."
+                class="w-full px-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+              />
+            </div>
+
+            <!-- Deskripsi sesudah judul -->
+            <div>
+              <label for="media-description" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                Deskripsi (sesudah judul)
+              </label>
+              <textarea
+                id="media-description"
+                rows="4"
+                placeholder="Tulis deskripsi atau cerita singkat di bawah judul..."
+                class="w-full px-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-md shadow-brand-600/20 transition-all"
+            >
+              Simpan &amp; Upload ke Beranda
+            </button>
+          </form>
+        </div>
+
+        <!-- Panel Samping: Tambah Pengumuman Cepat & Info Cepat (5 kolom) -->
+        <div class="lg:col-span-5 space-y-6">
+          <!-- Tambah Pengumuman -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Buat Pengumuman Terbaru</h3>
+            <form id="form-quick-announcement" class="space-y-3">
+              <input
+                id="quick-ann-title"
+                type="text"
+                required
+                placeholder="Judul pengumuman..."
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+              />
+              <textarea
+                id="quick-ann-body"
+                rows="3"
+                required
+                placeholder="Isi pengumuman..."
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+              ></textarea>
+              <button
+                type="submit"
+                class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm transition-colors"
+              >
+                Publikasikan Pengumuman
+              </button>
+            </form>
+          </div>
+
+          <!-- Tambah Informasi -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Tambah Kartu Informasi</h3>
+            <form id="form-quick-info" class="space-y-3">
+              <input
+                id="quick-info-title"
+                type="text"
+                required
+                placeholder="Topik / Judul informasi..."
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+              />
+              <textarea
+                id="quick-info-body"
+                rows="3"
+                required
+                placeholder="Detail informasi yang ingin ditampilkan..."
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+              ></textarea>
+              <button
+                type="submit"
+                class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors"
+              >
+                Simpan ke Halaman Informasi
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. HALAMAN INFORMASI ==================== -->
+    <section id="page-informasi" class="page-view hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Halaman Informasi</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Sesuaikan sendiri isi informasi, catatan, panduan, atau profil sesuai kebutuhan Anda.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="openInfoModal()"
+          class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition-colors flex items-center justify-center gap-2 shrink-0"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          <span>Tambah Informasi</span>
+        </button>
+      </div>
+
+      <div id="info-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ==================== 5. HALAMAN LAGU DISUKAI & UPLOAD LAGU ==================== -->
+    <section id="page-lagu" class="page-view hidden space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Lagu Disukai &amp; Koleksi Lagu</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Upload file lagu (MP3, WAV, OGG, M4A) atau tambahkan lewat link, tandai lagu disukai, lalu dengarkan langsung.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onclick="openSongModal('file')"
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition-colors"
+          >
+            + Upload File Lagu
+          </button>
+          <button
+            type="button"
+            onclick="openSongModal('link')"
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-violet-600 hover:bg-violet-700 text-white shadow-sm transition-colors"
+          >
+            + Tambah Lewat Link
+          </button>
+        </div>
+      </div>
+
+      <!-- Bar Pemutar Audio Aktif -->
+      <div id="active-player-card" class="hidden rounded-3xl bg-gradient-to-r from-slate-900 to-indigo-950 text-white p-5 sm:p-6 shadow-lg border border-slate-800">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="min-w-0">
+            <span class="text-[11px] uppercase tracking-wider font-semibold text-indigo-300">Sedang Diputar</span>
+            <h3 id="player-song-title" class="text-lg font-bold truncate mt-0.5">-</h3>
+            <p id="player-song-artist" class="text-xs text-slate-300 truncate">-</p>
+          </div>
+          <audio id="global-audio-player" controls class="w-full sm:w-96 h-10 rounded-xl"></audio>
+        </div>
+      </div>
+
+      <!-- Filter Lagu: Semua vs Lagu Disukai -->
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <div class="flex items-center gap-1.5 bg-white dark:bg-slate-900 p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+          <button data-song-filter="all" class="song-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+            Semua Lagu
+          </button>
+          <button data-song-filter="liked" class="song-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5">
+            <span>Lagu Disukai</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="songs-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== 6. HALAMAN DOWNLOAD ==================== -->
+    <section id="page-download" class="page-view hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Pusat Download</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Download file foto, video, maupun lagu yang telah Anda upload, atau unduh cadangan data teks/jadwal/info.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="exportAllMetadataJSON()"
+          class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 transition-colors shrink-0"
+        >
+          Download Backup Data (.JSON)
+        </button>
+      </div>
+
+      <div id="download-container" class="space-y-3"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-slate-900/60 py-5 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <span>Ruang Pribadi &amp; Galeri • Siap di-upload langsung sebagai <code class="font-mono">index.html</code> ke GitHub Pages.</span>
+      <span>Data tersimpan lokal di browser Anda (IndexedDB).</span>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== MODAL UMUM ==================== -->
+  <div id="modal-backdrop" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+    <div id="modal-panel" class="animate-modal w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800">
+        <h3 id="modal-title" class="text-lg font-bold text-slate-900 dark:text-white">Modal</h3>
+        <button type="button" onclick="closeModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT: INDEXEDDB & APLIKASI ==================== -->
+  <script>
+    /**
+     * Konfigurasi & State Aplikasi
+     * Seluruh data dimulai kosong agar pengguna dapat mengunggah/mengisi sendiri.
+     */
+    const DB_NAME = 'RuangPribadiDB_v1';
+    const DB_VERSION = 1;
+    const THEME_KEY = 'ruang_pribadi_theme_v1';
+    const ACTIVE_PAGE_KEY = 'ruang_pribadi_page_v1';
+
+    const state = {
+      page: localStorage.getItem(ACTIVE_PAGE_KEY) || 'beranda',
+      media: [],          // { id, title, description, fileName, mimeType, fileType ('image'|'video'), blob, createdAt }
+      announcements: [],  // { id, title, body, createdAt }
+      schedules: [],      // { id, title, date, time, location, notes, completed, createdAt }
+      infos: [],          // { id, title, body, createdAt }
+      songs: [],          // { id, title, artist, sourceType ('file'|'link'), url, fileName, mimeType, blob, liked, createdAt }
+      mediaFilter: 'all',
+      scheduleFilter: 'all',
+      scheduleSearch: '',
+      songFilter: 'all',
+      objectUrls: new Set(),
+    };
+
+    let dbInstance = null;
+
+    /* ==================== 1. TEMA TERANG & GELAP ==================== */
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = saved ? saved === 'dark' : prefersDark;
+      applyTheme(isDark);
+    }
+
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+    }
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const isDark = !document.documentElement.classList.contains('dark');
+      applyTheme(isDark);
+    });
+
+    /* ==================== 2. TOAST & MODAL ==================== */
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-slate-900 dark:bg-slate-800 text-white border border-slate-700',
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl text-sm font-medium shadow-lg transition-all ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 220);
+      }, 2800);
+    }
+
+    function openModal(title, htmlContent, wide = false) {
+      const backdrop = document.getElementById('modal-backdrop');
+      const panel = document.getElementById('modal-panel');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = htmlContent;
+      panel.classList.toggle('max-w-3xl', wide);
+      panel.classList.toggle('max-w-lg', !wide);
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modal-backdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+      document.getElementById('modal-body').innerHTML = '';
+    }
+
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-backdrop') closeModal();
+    });
+
+    /* ==================== 3. INDEXEDDB WRAPPER ==================== */
+    function openDatabase() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = (event) => {
+          const db = event.target.result;
+          const stores = ['media', 'announcements', 'schedules', 'infos', 'songs'];
+          stores.forEach((storeName) => {
+            if (!db.objectStoreNames.contains(storeName)) {
+              db.createObjectStore(storeName, { keyPath: 'id' });
+            }
+          });
+        };
+        request.onsuccess = () => {
+          dbInstance = request.result;
+          resolve(dbInstance);
+        };
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    function dbGetAll(storeName) {
+      return new Promise((resolve, reject) => {
+        const tx = dbInstance.transaction(storeName, 'readonly');
+        const store = tx.objectStore(storeName);
+        const req = store.getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function dbPut(storeName, item) {
+      return new Promise((resolve, reject) => {
+        const tx = dbInstance.transaction(storeName, 'readwrite');
+        const store = tx.objectStore(storeName);
+        const req = store.put(item);
+        req.onsuccess = () => resolve(item);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function dbDelete(storeName, id) {
+      return new Promise((resolve, reject) => {
+        const tx = dbInstance.transaction(storeName, 'readwrite');
+        const store = tx.objectStore(storeName);
+        const req = store.delete(id);
+        req.onsuccess = () => resolve(true);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function dbClearAllStores() {
+      const stores = ['media', 'announcements', 'schedules', 'infos', 'songs'];
+      return Promise.all(
+        stores.map((storeName) => new Promise((resolve, reject) => {
+          const tx = dbInstance.transaction(storeName, 'readwrite');
+          const req = tx.objectStore(storeName).clear();
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        }))
+      );
+    }
+
+    async function loadAllData() {
+      const [media, announcements, schedules, infos, songs] = await Promise.all([
+        dbGetAll('media'),
+        dbGetAll('announcements'),
+        dbGetAll('schedules'),
+        dbGetAll('infos'),
+        dbGetAll('songs'),
+      ]);
+
+      state.media = media.sort((a, b) => b.createdAt - a.createdAt);
+      state.announcements = announcements.sort((a, b) => b.createdAt - a.createdAt);
+      state.schedules = schedules.sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.time || '').localeCompare(b.time || ''));
+      state.infos = infos.sort((a, b) => b.createdAt - a.createdAt);
+      state.songs = songs.sort((a, b) => b.createdAt - a.createdAt);
+
+      renderAll();
+    }
+
+    /* ==================== 4. NAVIGASI HALAMAN ==================== */
+    function setActivePage(pageName) {
+      state.page = pageName;
+      localStorage.setItem(ACTIVE_PAGE_KEY, pageName);
+
+      document.querySelectorAll('.page-view').forEach((sec) => {
+        sec.classList.toggle('hidden', sec.id !== `page-${pageName}`);
+      });
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const active = btn.dataset.nav === pageName;
+        btn.className = active
+          ? 'nav-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow-xs transition-all'
+          : 'nav-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700/60 transition-all';
+      });
+    }
+
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setActivePage(btn.dataset.nav));
+    });
+
+    document.querySelectorAll('[data-jump]').forEach((btn) => {
+      btn.addEventListener('click', () => setActivePage(btn.dataset.jump));
+    });
+
+    /* ==================== 5. UTILITAS FORMAT & ESCAPE ==================== */
+    function escapeHTML(str = '') {
+      return String(str)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
+    function formatDateTime(ts) {
+      if (!ts) return '';
+      return new Intl.DateTimeFormat('id-ID', {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+      }).format(new Date(ts));
+    }
+
+    function formatBytes(bytes = 0) {
+      if (!bytes) return 'Link eksternal';
+      const units = ['B', 'KB', 'MB', 'GB'];
+      let i = 0;
+      let val = bytes;
+      while (val >= 1024 && i < units.length - 1) {
+        val /= 1024;
+        i++;
+      }
+      return `${val.toFixed(1)} ${units[i]}`;
+    }
+
+    function getBlobUrl(blob) {
+      const url = URL.createObjectURL(blob);
+      state.objectUrls.add(url);
+      return url;
+    }
+
+    function emptyStateHTML(title, desc, btnText, onClickAttr) {
+      return `
+        <div class="col-span-full rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/60 p-10 text-center space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+            </svg>
+          </div>
+          <h4 class="text-base font-bold text-slate-800 dark:text-slate-100">${escapeHTML(title)}</h4>
+          <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">${escapeHTML(desc)}</p>
+          ${btnText && onClickAttr ? `<button type="button" onclick="${onClickAttr}" class="mt-2 px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white transition-colors">${escapeHTML(btnText)}</button>` : ''}
+        </div>
+      `;
+    }
+
+    /* ==================== 6. CRUD PENGUMUMAN ==================== */
+    function openAnnouncementModal(id = null) {
+      const existing = id ? state.announcements.find((a) => a.id === id) : null;
+      openModal(
+        existing ? 'Edit Pengumuman' : 'Tambah Pengumuman Terbaru',
+        `
+          <form id="form-modal-announcement" class="space-y-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">Judul Pengumuman</label>
+              <input name="title" type="text" required value="${escapeHTML(existing?.title || '')}" placeholder="Contoh: Jadwal Pembaruan Konten" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Isi Pengumuman</label>
+              <textarea name="body" rows="4" required placeholder="Tulis isi pengumuman..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">${escapeHTML(existing?.body || '')}</textarea>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">Batal</button>
+              <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white">Simpan</button>
+            </div>
+          </form>
+        `
+      );
+
+      document.getElementById('form-modal-announcement').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const item = {
+          id: existing ? existing.id : crypto.randomUUID(),
+          title: fd.get('title').trim(),
+          body: fd.get('body').trim(),
+          createdAt: existing ? existing.createdAt : Date.now(),
+        };
+        await dbPut('announcements', item);
+        closeModal();
+        showToast(existing ? 'Pengumuman diperbarui.' : 'Pengumuman ditambahkan.');
+        await loadAllData();
+      });
+    }
+
+    async function deleteAnnouncement(id) {
+      await dbDelete('announcements', id);
+      showToast('Pengumuman dihapus.', 'info');
+      await loadAllData();
+    }
+
+    document.getElementById('form-quick-announcement').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const titleEl = document.getElementById('quick-ann-title');
+      const bodyEl = document.getElementById('quick-ann-body');
+      await dbPut('announcements', {
+        id: crypto.randomUUID(),
+        title: titleEl.value.trim(),
+        body: bodyEl.value.trim(),
+        createdAt: Date.now(),
+      });
+      titleEl.value = '';
+      bodyEl.value = '';
+      showToast('Pengumuman dipublikasikan!');
+      await loadAllData();
+      setActivePage('beranda');
+    });
+
+    /* ==================== 7. CRUD FOTO & VIDEO (MEDIA) ==================== */
+    let pendingMediaFile = null;
+
+    const dropzone = document.getElementById('media-dropzone');
+    const fileInput = document.getElementById('media-file-input');
+
+    dropzone.addEventListener('click', (e) => {
+      if (e.target.id === 'btn-clear-media-file') return;
+      fileInput.click();
+    });
+
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('border-brand-500', 'bg-brand-50/40', 'dark:bg-brand-950/30');
+    });
+
+    dropzone.addEventListener('dragleave', () => {
+      dropzone.classList.remove('border-brand-500', 'bg-brand-50/40', 'dark:bg-brand-950/30');
+    });
+
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-brand-500', 'bg-brand-50/40', 'dark:bg-brand-950/30');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleSelectedMediaFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        handleSelectedMediaFile(e.target.files[0]);
+      }
+    });
+
+    function handleSelectedMediaFile(file) {
+      const isImage = file.type.startsWith('image/');
+      const isVideo = file.type.startsWith('video/');
+      if (!isImage && !isVideo) {
+        showToast('Pilih file foto (gambar) atau video yang valid.', 'error');
+        return;
+      }
+      pendingMediaFile = file;
+      const url = getBlobUrl(file);
+      document.getElementById('media-preview-placeholder').classList.add('hidden');
+      document.getElementById('media-preview-box').classList.remove('hidden');
+      document.getElementById('media-file-name').textContent = `${file.name} (${formatBytes(file.size)})`;
+      document.getElementById('media-preview-content').innerHTML = isImage
+        ? `<img src="${url}" alt="Preview" class="max-h-56 rounded-xl object-contain" />`
+        : `<video src="${url}" controls class="max-h-56 rounded-xl"></video>`;
+    }
+
+    document.getElementById('btn-clear-media-file').addEventListener('click', (e) => {
+      e.stopPropagation();
+      resetMediaUploadForm(false);
+    });
+
+    function resetMediaUploadForm(clearInputs = true) {
+      pendingMediaFile = null;
+      fileInput.value = '';
+      if (clearInputs) {
+        document.getElementById('media-title').value = '';
+        document.getElementById('media-description').value = '';
+      }
+      document.getElementById('media-preview-box').classList.add('hidden');
+      document.getElementById('media-preview-content').innerHTML = '';
+      document.getElementById('media-preview-placeholder').classList.remove('hidden');
+    }
+
+    document.getElementById('form-upload-media').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!pendingMediaFile) {
+        showToast('Silakan pilih foto atau video terlebih dahulu.', 'error');
+        return;
+      }
+      const title = document.getElementById('media-title').value.trim();
+      const description = document.getElementById('media-description').value.trim();
+      const fileType = pendingMediaFile.type.startsWith('video/') ? 'video' : 'image';
+
+      const record = {
+        id: crypto.randomUUID(),
+        title,
+        description,
+        fileName: pendingMediaFile.name,
+        mimeType: pendingMediaFile.type || (fileType === 'video' ? 'video/mp4' : 'image/jpeg'),
+        fileType,
+        blob: pendingMediaFile,
+        createdAt: Date.now(),
+      };
+
+      await dbPut('media', record);
+      resetMediaUploadForm(true);
+      showToast('Foto/video berhasil diupload!');
+      await loadAllData();
+      setActivePage('beranda');
+    });
+
+    function openMediaLightbox(id) {
+      const item = state.media.find((m) => m.id === id);
+      if (!item) return;
+      const url = getBlobUrl(item.blob);
+      const mediaTag = item.fileType === 'video'
+        ? `<video src="${url}" controls autoplay class="w-full max-h-[60vh] rounded-2xl bg-black"></video>`
+        : `<img src="${url}" alt="${escapeHTML(item.title)}" class="w-full max-h-[60vh] object-contain rounded-2xl bg-slate-100 dark:bg-slate-950" />`;
+
+      openModal(
+        item.title,
+        `
+          <div class="space-y-4">
+            ${mediaTag}
+            <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+              <span>${escapeHTML(item.fileName)}</span>
+              <span>${formatDateTime(item.createdAt)}</span>
+            </div>
+            <p class="text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed">${escapeHTML(item.description || 'Tidak ada deskripsi.')}</p>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" onclick="downloadMediaItem('${item.id}')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white">Download</button>
+              <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800">Tutup</button>
+            </div>
+          </div>
+        `,
+        true
+      );
+    }
+
+    function openEditMediaModal(id) {
+      const item = state.media.find((m) => m.id === id);
+      if (!item) return;
+      openModal(
+        'Edit Foto / Video',
+        `
+          <form id="form-edit-media" class="space-y-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">Judul</label>
+              <input name="title" type="text" required value="${escapeHTML(item.title)}" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Deskripsi (sesudah judul)</label>
+              <textarea name="description" rows="4" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">${escapeHTML(item.description || '')}</textarea>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800">Batal</button>
+              <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white">Simpan Perubahan</button>
+            </div>
+          </form>
+        `
+      );
+
+      document.getElementById('form-edit-media').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        item.title = fd.get('title').trim();
+        item.description = fd.get('description').trim();
+        await dbPut('media', item);
+        closeModal();
+        showToast('Media berhasil diperbarui.');
+        await loadAllData();
+      });
+    }
+
+    async function deleteMedia(id) {
+      await dbDelete('media', id);
+      showToast('Foto/video dihapus.', 'info');
+      await loadAllData();
+    }
+
+    document.getElementById('home-media-filter').addEventListener('change', (e) => {
+      state.mediaFilter = e.target.value;
+      renderHomeMedia();
+    });
+
+    /* ==================== 8. CRUD JADWAL ==================== */
+    function openScheduleModal(id = null) {
+      const existing = id ? state.schedules.find((s) => s.id === id) : null;
+      openModal(
+        existing ? 'Edit Jadwal' : 'Tambah Jadwal Baru',
+        `
+          <form id="form-modal-schedule" class="space-y-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">Nama / Judul Jadwal <span class="text-rose-500">*</span></label>
+              <input name="title" type="text" required value="${escapeHTML(existing?.title || '')}" placeholder="Contoh: Rapat Mingguan / Latihan" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm font-semibold mb-1">Tanggal</label>
+                <input name="date" type="date" value="${escapeHTML(existing?.date || '')}" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold mb-1">Waktu</label>
+                <input name="time" type="time" value="${escapeHTML(existing?.time || '')}" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Lokasi / Kategori</label>
+              <input name="location" type="text" value="${escapeHTML(existing?.location || '')}" placeholder="Contoh: Ruang Utama / Online" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Catatan</label>
+              <textarea name="notes" rows="3" placeholder="Detail atau catatan jadwal..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">${escapeHTML(existing?.notes || '')}</textarea>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800">Batal</button>
+              <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white">Simpan Jadwal</button>
+            </div>
+          </form>
+        `
+      );
+
+      document.getElementById('form-modal-schedule').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const item = {
+          id: existing ? existing.id : crypto.randomUUID(),
+          title: fd.get('title').trim(),
+          date: fd.get('date') || '',
+          time: fd.get('time') || '',
+          location: fd.get('location').trim(),
+          notes: fd.get('notes').trim(),
+          completed: existing ? !!existing.completed : false,
+          createdAt: existing ? existing.createdAt : Date.now(),
+        };
+        await dbPut('schedules', item);
+        closeModal();
+        showToast(existing ? 'Jadwal diperbarui.' : 'Jadwal ditambahkan.');
+        await loadAllData();
+      });
+    }
+
+    async function toggleScheduleDone(id) {
+      const item = state.schedules.find((s) => s.id === id);
+      if (!item) return;
+      item.completed = !item.completed;
+      await dbPut('schedules', item);
+      await loadAllData();
+    }
+
+    async function deleteSchedule(id) {
+      await dbDelete('schedules', id);
+      showToast('Jadwal dihapus.', 'info');
+      await loadAllData();
+    }
+
+    document.querySelectorAll('.sched-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.scheduleFilter = btn.dataset.scheduleFilter;
+        renderSchedules();
+      });
+    });
+
+    document.getElementById('schedule-search').addEventListener('input', (e) => {
+      state.scheduleSearch = e.target.value.toLowerCase().trim();
+      renderSchedules();
+    });
+
+    /* ==================== 9. CRUD INFORMASI ==================== */
+    function openInfoModal(id = null) {
+      const existing = id ? state.infos.find((i) => i.id === id) : null;
+      openModal(
+        existing ? 'Edit Informasi' : 'Tambah Informasi',
+        `
+          <form id="form-modal-info" class="space-y-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">Judul / Topik Informasi <span class="text-rose-500">*</span></label>
+              <input name="title" type="text" required value="${escapeHTML(existing?.title || '')}" placeholder="Contoh: Tentang Halaman Ini" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Isi Informasi <span class="text-rose-500">*</span></label>
+              <textarea name="body" rows="5" required placeholder="Tulis informasi yang ingin ditampilkan..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">${escapeHTML(existing?.body || '')}</textarea>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800">Batal</button>
+              <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white">Simpan</button>
+            </div>
+          </form>
+        `
+      );
+
+      document.getElementById('form-modal-info').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const item = {
+          id: existing ? existing.id : crypto.randomUUID(),
+          title: fd.get('title').trim(),
+          body: fd.get('body').trim(),
+          createdAt: existing ? existing.createdAt : Date.now(),
+        };
+        await dbPut('infos', item);
+        closeModal();
+        showToast(existing ? 'Informasi diperbarui.' : 'Informasi ditambahkan.');
+        await loadAllData();
+      });
+    }
+
+    async function deleteInfo(id) {
+      await dbDelete('infos', id);
+      showToast('Informasi dihapus.', 'info');
+      await loadAllData();
+    }
+
+    document.getElementById('form-quick-info').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const titleEl = document.getElementById('quick-info-title');
+      const bodyEl = document.getElementById('quick-info-body');
+      await dbPut('infos', {
+        id: crypto.randomUUID(),
+        title: titleEl.value.trim(),
+        body: bodyEl.value.trim(),
+        createdAt: Date.now(),
+      });
+      titleEl.value = '';
+      bodyEl.value = '';
+      showToast('Informasi disimpan!');
+      await loadAllData();
+      setActivePage('informasi');
+    });
+
+    /* ==================== 10. CRUD LAGU (FILE & LINK + DISUKAI) ==================== */
+    function openSongModal(mode = 'file', editId = null) {
+      const existing = editId ? state.songs.find((s) => s.id === editId) : null;
+      const sourceType = existing ? existing.sourceType : mode;
+
+      openModal(
+        existing ? 'Edit Lagu' : (sourceType === 'link' ? 'Tambah Lagu Lewat Link' : 'Upload File Lagu'),
+        `
+          <form id="form-modal-song" class="space-y-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">Judul Lagu <span class="text-rose-500">*</span></label>
+              <input name="title" type="text" required value="${escapeHTML(existing?.title || '')}" placeholder="Judul lagu..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Penyanyi / Artis / Keterangan</label>
+              <input name="artist" type="text" value="${escapeHTML(existing?.artist || '')}" placeholder="Nama penyanyi atau catatan..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+
+            ${sourceType === 'link' ? `
+              <div>
+                <label class="block text-sm font-semibold mb-1">Link Lagu (URL Audio / Link) <span class="text-rose-500">*</span></label>
+                <input name="url" type="url" required value="${escapeHTML(existing?.url || '')}" placeholder="https://contoh.com/lagu.mp3 atau tautan lagu" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Jika berupa link audio langsung (.mp3, .wav, .ogg), lagu dapat diputar langsung di pemutar audio.</p>
+              </div>
+            ` : `
+              <div>
+                <label class="block text-sm font-semibold mb-1">File Audio ${existing ? '(Kosongkan jika tetap memakai file lama)' : '<span class="text-rose-500">*</span>'}</label>
+                <input name="audioFile" type="file" accept="audio/*" ${existing ? '' : 'required'} class="w-full text-sm text-slate-600 dark:text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100" />
+              </div>
+            `}
+
+            <label class="flex items-center gap-2.5 pt-1 cursor-pointer select-none">
+              <input name="liked" type="checkbox" ${existing?.liked ? 'checked' : ''} class="w-4 h-4 rounded text-rose-600 focus:ring-rose-500" />
+              <span class="text-sm font-medium">Tandai sebagai Lagu Disukai</span>
+            </label>
+
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800">Batal</button>
+              <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white">Simpan Lagu</button>
+            </div>
+          </form>
+        `
+      );
+
+      document.getElementById('form-modal-song').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const title = fd.get('title').trim();
+        const artist = (fd.get('artist') || '').trim();
+        const liked = fd.get('liked') === 'on';
+
+        let blob = existing?.blob || null;
+        let fileName = existing?.fileName || '';
+        let mimeType = existing?.mimeType || '';
+        let url = existing?.url || '';
+
+        if (sourceType === 'link') {
+          url = (fd.get('url') || '').trim();
+          blob = null;
+          fileName = '';
+          mimeType = '';
+        } else {
+          const uploadedFile = fd.get('audioFile');
+          if (uploadedFile && uploadedFile.size > 0) {
+            if (!uploadedFile.type.startsWith('audio/')) {
+              showToast('Pilih file audio yang valid.', 'error');
+              return;
+            }
+            blob = uploadedFile;
+            fileName = uploadedFile.name;
+            mimeType = uploadedFile.type;
+            url = '';
+          }
+        }
+
+        const item = {
+          id: existing ? existing.id : crypto.randomUUID(),
+          title,
+          artist,
+          sourceType,
+          url,
+          fileName,
+          mimeType,
+          blob,
+          liked,
+          createdAt: existing ? existing.createdAt : Date.now(),
+        };
+
+        await dbPut('songs', item);
+        closeModal();
+        showToast(existing ? 'Lagu diperbarui.' : 'Lagu ditambahkan!');
+        await loadAllData();
+      });
+    }
+
+    async function toggleLikeSong(id) {
+      const song = state.songs.find((s) => s.id === id);
+      if (!song) return;
+      song.liked = !song.liked;
+      await dbPut('songs', song);
+      await loadAllData();
+    }
+
+    async function deleteSong(id) {
+      await dbDelete('songs', id);
+      const player = document.getElementById('global-audio-player');
+      if (player.dataset.songId === id) {
+        player.pause();
+        player.removeAttribute('src');
+        document.getElementById('active-player-card').classList.add('hidden');
+      }
+      showToast('Lagu dihapus.', 'info');
+      await loadAllData();
+    }
+
+    function playSong(id) {
+      const song = state.songs.find((s) => s.id === id);
+      if (!song) return;
+      const src = song.sourceType === 'file' && song.blob ? getBlobUrl(song.blob) : song.url;
+      if (!src) {
+        showToast('Sumber audio tidak tersedia.', 'error');
+        return;
+      }
+
+      const card = document.getElementById('active-player-card');
+      const player = document.getElementById('global-audio-player');
+      document.getElementById('player-song-title').textContent = song.title;
+      document.getElementById('player-song-artist').textContent = song.artist || (song.sourceType === 'link' ? song.url : song.fileName);
+      player.dataset.songId = song.id;
+      player.src = src;
+      card.classList.remove('hidden');
+      player.play().catch(() => {
+        showToast('Buka tautan lagu jika URL bukan file audio langsung.', 'info');
+      });
+    }
+
+    document.querySelectorAll('.song-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.songFilter = btn.dataset.songFilter;
+        renderSongs();
+      });
+    });
+
+    /* ==================== 11. DOWNLOAD & BACKUP ==================== */
+    function triggerBlobDownload(blobOrUrl, filename) {
+      const a = document.createElement('a');
+      if (blobOrUrl instanceof Blob) {
+        const url = getBlobUrl(blobOrUrl);
+        a.href = url;
+      } else {
+        a.href = blobOrUrl;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+      a.download = filename || 'unduhan';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function downloadMediaItem(id) {
+      const item = state.media.find((m) => m.id === id);
+      if (!item || !item.blob) return;
+      triggerBlobDownload(item.blob, item.fileName || `${item.title}.${item.fileType === 'video' ? 'mp4' : 'jpg'}`);
+      showToast(`Mengunduh "${item.title}"...`);
+    }
+
+    function downloadSongItem(id) {
+      const song = state.songs.find((s) => s.id === id);
+      if (!song) return;
+      if (song.sourceType === 'file' && song.blob) {
+        triggerBlobDownload(song.blob, song.fileName || `${song.title}.mp3`);
+        showToast(`Mengunduh "${song.title}"...`);
+      } else if (song.url) {
+        triggerBlobDownload(song.url, song.title);
+      }
+    }
+
+    function exportAllMetadataJSON() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        announcements: state.announcements,
+        schedules: state.schedules,
+        infos: state.infos,
+        songs: state.songs.map(({ blob, ...rest }) => rest),
+        mediaMetadata: state.media.map(({ blob, ...rest }) => rest),
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      triggerBlobDownload(blob, `backup-ruang-pribadi-${Date.now()}.json`);
+      showToast('Backup JSON berhasil diunduh.');
+    }
+
+    /* ==================== 12. KOSONGKAN SEMUA DATA ==================== */
+    document.getElementById('btn-reset-all').addEventListener('click', () => {
+      openModal(
+        'Kosongkan Semua Data?',
+        `
+          <div class="space-y-4">
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Tindakan ini akan menghapus seluruh <strong>foto, video, pengumuman, jadwal, informasi, dan lagu</strong> dari penyimpanan browser Anda. Halaman akan kembali kosong seperti awal.
+            </p>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800">Batal</button>
+              <button type="button" id="confirm-wipe-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white">Ya, Kosongkan Semua</button>
+            </div>
+          </div>
+        `
+      );
+
+      document.getElementById('confirm-wipe-btn').addEventListener('click', async () => {
+        await dbClearAllStores();
+        const player = document.getElementById('global-audio-player');
+        player.pause();
+        player.removeAttribute('src');
+        document.getElementById('active-player-card').classList.add('hidden');
+        closeModal();
+        showToast('Semua data telah dikosongkan.', 'info');
+        await loadAllData();
+      });
+    });
+
+    /* ==================== 13. RENDER SEMUA TAMPILAN ==================== */
+    function renderAll() {
+      renderStats();
+      renderHomeAnnouncements();
+      renderHomeMedia();
+      renderSchedules();
+      renderInfos();
+      renderSongs();
+      renderDownloads();
+    }
+
+    function renderStats() {
+      document.getElementById('stat-media').textContent = state.media.length;
+      document.getElementById('stat-announcements').textContent = state.announcements.length;
+      document.getElementById('stat-schedules').textContent = state.schedules.length;
+      document.getElementById('stat-songs').textContent = state.songs.length;
+    }
+
+    function renderHomeAnnouncements() {
+      const container = document.getElementById('home-announcements-container');
+      if (!state.announcements.length) {
+        container.innerHTML = emptyStateHTML(
+          'Belum Ada Pengumuman',
+          'Tambahkan pengumuman terbaru agar tampil di halaman Beranda.',
+          '+ Buat Pengumuman',
+          'openAnnouncementModal()'
+        );
+        return;
+      }
+
+      container.innerHTML = state.announcements.map((item) => `
+        <article class="rounded-2xl bg-white dark:bg-slate-900 p-5 border border-slate-200/80 dark:border-slate-800 shadow-soft flex flex-col justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300">
+                Pengumuman
+              </span>
+              <span class="text-xs text-slate-400">${formatDateTime(item.createdAt)}</span>
+            </div>
+            <h4 class="text-base font-bold text-slate-900 dark:text-white pt-1">${escapeHTML(item.title)}</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300 whitespace-pre-line leading-relaxed">${escapeHTML(item.body)}</p>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <button type="button" onclick="openAnnouncementModal('${item.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Edit</button>
+            <button type="button" onclick="deleteAnnouncement('${item.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50">Hapus</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderHomeMedia() {
+      const container = document.getElementById('home-media-container');
+      const filtered = state.media.filter((m) => state.mediaFilter === 'all' || m.fileType === state.mediaFilter);
+
+      if (!filtered.length) {
+        container.innerHTML = emptyStateHTML(
+          'Belum Ada Foto atau Video',
+          'Halaman ini masih kosong. Buka menu Upload untuk menambahkan foto atau video pertama Anda.',
+          'Ke Halaman Upload',
+          "setActivePage('upload')"
+        );
+        return;
+      }
+
+      container.innerHTML = filtered.map((item) => {
+        const url = getBlobUrl(item.blob);
+        const previewEl = item.fileType === 'video'
+          ? `<video src="${url}" controls preload="metadata" class="w-full h-52 object-cover bg-black"></video>`
+          : `<img src="${url}" alt="${escapeHTML(item.title)}" onclick="openMediaLightbox('${item.id}')" class="w-full h-52 object-cover cursor-pointer hover:scale-[1.02] transition-transform duration-300" />`;
+
+        return `
+          <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-soft overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative overflow-hidden bg-slate-100 dark:bg-slate-800">
+                ${previewEl}
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/70 text-white backdrop-blur-xs">
+                  ${item.fileType === 'video' ? 'Video' : 'Foto'}
+                </span>
+              </div>
+              <div class="p-4 space-y-1.5">
+                <h4 class="text-base font-bold text-slate-900 dark:text-white line-clamp-1">${escapeHTML(item.title)}</h4>
+                <p class="text-sm text-slate-600 dark:text-slate-300 whitespace-pre-line line-clamp-3">${escapeHTML(item.description || '')}</p>
+              </div>
+            </div>
+            <div class="px-4 py-3 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+              <button type="button" onclick="openMediaLightbox('${item.id}')" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+                Lihat Detail
+              </button>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="openEditMediaModal('${item.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-700">Edit</button>
+                <button type="button" onclick="deleteMedia('${item.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-100/70 dark:hover:bg-rose-950/50">Hapus</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderSchedules() {
+      document.querySelectorAll('.sched-filter-btn').forEach((btn) => {
+        const active = btn.dataset.scheduleFilter === state.scheduleFilter;
+        btn.className = active
+          ? 'sched-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white transition-all'
+          : 'sched-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all';
+      });
+
+      const container = document.getElementById('schedules-container');
+      const list = state.schedules.filter((s) => {
+        if (state.scheduleFilter === 'upcoming' && s.completed) return false;
+        if (state.scheduleFilter === 'done' && !s.completed) return false;
+        if (state.scheduleSearch) {
+          const hay = `${s.title} ${s.location || ''} ${s.notes || ''} ${s.date || ''}`.toLowerCase();
+          if (!hay.includes(state.scheduleSearch)) return false;
+        }
+        return true;
+      });
+
+      if (!list.length) {
+        container.innerHTML = emptyStateHTML(
+          'Belum Ada Jadwal',
+          'Klik tombol Tambah Jadwal untuk mencatat rencana kegiatan Anda.',
+          '+ Tambah Jadwal',
+          'openScheduleModal()'
+        );
+        return;
+      }
+
+      container.innerHTML = list.map((s) => `
+        <article class="rounded-2xl bg-white dark:bg-slate-900 p-5 border border-slate-200/80 dark:border-slate-800 shadow-soft flex flex-col justify-between gap-4 ${s.completed ? 'opacity-75' : ''}">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${s.completed ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300' : 'bg-brand-100 text-brand-800 dark:bg-brand-950/70 dark:text-brand-300'}">
+                ${s.completed ? 'Selesai' : 'Terjadwal'}
+              </span>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">
+                ${s.date ? escapeHTML(s.date) : ''} ${s.time ? '• ' + escapeHTML(s.time) : ''}
+              </span>
+            </div>
+            <h4 class="text-base font-bold text-slate-900 dark:text-white ${s.completed ? 'line-through' : ''}">${escapeHTML(s.title)}</h4>
+            ${s.location ? `<p class="text-xs font-medium text-slate-500 dark:text-slate-400">Lokasi: ${escapeHTML(s.location)}</p>` : ''}
+            ${s.notes ? `<p class="text-sm text-slate-600 dark:text-slate-300 whitespace-pre-line">${escapeHTML(s.notes)}</p>` : ''}
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <button type="button" onclick="toggleScheduleDone('${s.id}')" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+              ${s.completed ? 'Tandai Belum Selesai' : 'Tandai Selesai'}
+            </button>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openScheduleModal('${s.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Edit</button>
+              <button type="button" onclick="deleteSchedule('${s.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50">Hapus</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderInfos() {
+      const container = document.getElementById('info-container');
+      if (!state.infos.length) {
+        container.innerHTML = emptyStateHTML(
+          'Halaman Informasi Masih Kosong',
+          'Tambahkan kartu informasi apa saja sesuai keinginan Anda.',
+          '+ Tambah Informasi',
+          'openInfoModal()'
+        );
+        return;
+      }
+
+      container.innerHTML = state.infos.map((info) => `
+        <article class="rounded-2xl bg-white dark:bg-slate-900 p-5 border border-slate-200/80 dark:border-slate-800 shadow-soft flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">Informasi</span>
+              <span class="text-xs text-slate-400">${formatDateTime(info.createdAt)}</span>
+            </div>
+            <h4 class="text-base font-bold text-slate-900 dark:text-white">${escapeHTML(info.title)}</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300 whitespace-pre-line leading-relaxed">${escapeHTML(info.body)}</p>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <button type="button" onclick="openInfoModal('${info.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Edit</button>
+            <button type="button" onclick="deleteInfo('${info.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50">Hapus</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderSongs() {
+      document.querySelectorAll('.song-filter-btn').forEach((btn) => {
+        const active = btn.dataset.songFilter === state.songFilter;
+        btn.className = active
+          ? 'song-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white transition-all flex items-center gap-1.5'
+          : 'song-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all flex items-center gap-1.5';
+      });
+
+      const container = document.getElementById('songs-container');
+      const filtered = state.songs.filter((s) => state.songFilter === 'all' || s.liked);
+
+      if (!filtered.length) {
+        container.innerHTML = emptyStateHTML(
+          state.songFilter === 'liked' ? 'Belum Ada Lagu Disukai' : 'Belum Ada Lagu',
+          state.songFilter === 'liked'
+            ? 'Klik ikon hati pada lagu untuk memasukkannya ke daftar lagu disukai.'
+            : 'Upload file lagu atau tambahkan lagu lewat link untuk mulai mendengarkan.',
+          '+ Upload File Lagu',
+          "openSongModal('file')"
+        );
+        return;
+      }
+
+      container.innerHTML = filtered.map((song) => `
+        <article class="rounded-2xl bg-white dark:bg-slate-900 p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-soft flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0 space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${song.sourceType === 'link' ? 'bg-violet-100 text-violet-800 dark:bg-violet-950/70 dark:text-violet-300' : 'bg-brand-100 text-brand-800 dark:bg-brand-950/70 dark:text-brand-300'}">
+                  ${song.sourceType === 'link' ? 'Via Link' : 'File Audio'}
+                </span>
+                ${song.artist ? `<span class="text-xs text-slate-500 dark:text-slate-400 truncate">${escapeHTML(song.artist)}</span>` : ''}
+              </div>
+              <h4 class="text-base font-bold text-slate-900 dark:text-white truncate">${escapeHTML(song.title)}</h4>
+              ${song.sourceType === 'link'
+                ? `<a href="${escapeHTML(song.url)}" target="_blank" rel="noopener noreferrer" class="text-xs text-brand-600 dark:text-brand-400 hover:underline break-all line-clamp-1">${escapeHTML(song.url)}</a>`
+                : `<p class="text-xs text-slate-400 truncate">${escapeHTML(song.fileName || '')}</p>`
+              }
+            </div>
+
+            <button
+              type="button"
+              onclick="toggleLikeSong('${song.id}')"
+              aria-label="Sukai lagu"
+              class="p-2 rounded-xl border transition-colors shrink-0 ${song.liked
+                ? 'bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400'
+                : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-400 hover:text-rose-500'}"
+            >
+              <svg class="w-5 h-5" fill="${song.liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <button
+              type="button"
+              onclick="playSong('${song.id}')"
+              class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white flex items-center gap-1.5"
+            >
+              <span>Putar</span>
+            </button>
+
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openSongModal('${song.sourceType}', '${song.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Edit</button>
+              <button type="button" onclick="deleteSong('${song.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50">Hapus</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderDownloads() {
+      const container = document.getElementById('download-container');
+      const downloadableFiles = [
+        ...state.media.map((m) => ({
+          kind: 'media',
+          id: m.id,
+          title: m.title,
+          badge: m.fileType === 'video' ? 'Video' : 'Foto',
+          meta: `${m.fileName} • ${formatBytes(m.blob?.size || 0)}`,
+          action: `downloadMediaItem('${m.id}')`,
+          btnLabel: 'Download File',
+        })),
+        ...state.songs.map((s) => ({
+          kind: 'song',
+          id: s.id,
+          title: s.title,
+          badge: 'Lagu',
+          meta: s.sourceType === 'file' ? `${s.fileName} • ${formatBytes(s.blob?.size || 0)}` : `Link: ${s.url}`,
+          action: `downloadSongItem('${s.id}')`,
+          btnLabel: s.sourceType === 'file' ? 'Download Audio' : 'Buka Link',
+        })),
+      ];
+
+      if (!downloadableFiles.length) {
+        container.innerHTML = emptyStateHTML(
+          'Belum Ada File untuk Di-download',
+          'Upload foto, video, atau lagu terlebih dahulu agar muncul di halaman Download.',
+          'Ke Halaman Upload',
+          "setActivePage('upload')"
+        );
+        return;
+      }
+
+      container.innerHTML = downloadableFiles.map((row) => `
+        <div class="rounded-2xl bg-white dark:bg-slate-900 p-4 border border-slate-200/80 dark:border-slate-800 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="min-w-0 space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">${row.badge}</span>
+              <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">${escapeHTML(row.title)}</h4>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 truncate">${escapeHTML(row.meta)}</p>
+          </div>
+          <button
+            type="button"
+            onclick="${row.action}"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shrink-0 transition-colors"
+          >
+            ${row.btnLabel}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    /* ==================== 14. INISIALISASI ==================== */
+    window.addEventListener('DOMContentLoaded', async () => {
+      initTheme();
+      setActivePage(state.page);
+      try {
+        await openDatabase();
+        await loadAllData();
+      } catch (err) {
+        console.error(err);
+        showToast('Gagal membuka penyimpanan lokal browser.', 'error');
+      }
+    });
+  </script>
+</body>
+</html>
